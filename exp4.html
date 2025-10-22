@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Booking</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for a vibrant color scheme (Purple/Pink) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-purple': '#7c3aed', // Vibrant Violet (Primary Accent)
+                        'accent-pink': '#ec4899',   // Bright Pink (Secondary Accent/Hover)
+                        'background-light': '#fef3f6', // Very light pinkish background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for an eye-catching background gradient */
+        body {
+            /* Gradient from light lavender to soft yellow/pink */
+            background: linear-gradient(145deg, #f3e8ff 0%, #fef3c7 100%);
+        }
+        /* Custom shadow for a more premium, floating effect */
+        .shadow-4xl {
+            /* Custom shadow tinted with the primary purple color */
+            box-shadow: 0 40px 60px -15px rgba(124, 58, 237, 0.4);
+        }
+        /* Custom styles for better date picker appearance */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            /* Makes the icon clearly visible */
+            filter: invert(0.3) sepia(1) saturate(5) hue-rotate(240deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 flex items-center justify-center font-sans">
+
+    <!-- Updated main card with deeper shadow, rounder corners, and white background -->
+    <div class="w-full max-w-4xl bg-white shadow-4xl rounded-3xl p-6 sm:p-10 border border-gray-100/50 transform transition duration-500">
+
+        <!-- Header - Using the new primary color -->
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-primary-purple mb-2">Reserve Your Luxury Stay</h1>
+            <p class="text-gray-600 text-lg">Quickly book your perfect room with a touch of elegance.</p>
+        </header>
+
+        <!-- Booking Form -->
+        <form id="bookingForm" class="space-y-6">
+
+            <!-- Confirmation Message Box -->
+            <div id="successMessage" class="hidden p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg border-l-4 border-green-500" role="alert">
+                <span class="font-bold">Booking Confirmed!</span> Your reservation details have been successfully submitted. We look forward to welcoming you!
+            </div>
+
+            <!-- Error Message Box -->
+            <div id="errorMessage" class="hidden p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg border-l-4 border-red-500" role="alert">
+                <span class="font-bold">Booking Failed:</span> Please ensure all fields are correctly filled and the check-out date is after the check-in date.
+            </div>
+
+            <!-- Guest Details Section -->
+            <div class="border-b border-gray-200 pb-4">
+                <!-- Section Header - Using the new primary color -->
+                <h2 class="text-xl font-semibold text-primary-purple mb-4">Guest Contact Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                    <!-- Email Address -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john.doe@example.com" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                    <!-- Phone Number -->
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567"
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Details Section -->
+            <div class="border-b border-gray-200 pb-4">
+                <!-- Section Header - Using the new primary color -->
+                <h2 class="text-xl font-semibold text-primary-purple mb-4 pt-2">Reservation Details</h2>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+                    <!-- Check-in Date -->
+                    <div class="col-span-2 sm:col-span-1">
+                        <label for="checkInDate" class="block text-sm font-medium text-gray-700 mb-1">Check-in Date</label>
+                        <input type="date" id="checkInDate" name="checkInDate" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                    <!-- Check-out Date -->
+                    <div class="col-span-2 sm:col-span-1">
+                        <label for="checkOutDate" class="block text-sm font-medium text-gray-700 mb-1">Check-out Date</label>
+                        <input type="date" id="checkOutDate" name="checkOutDate" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                    <!-- Number of Guests -->
+                    <div class="col-span-2 sm:col-span-1">
+                        <label for="guests" class="block text-sm font-medium text-gray-700 mb-1">Number of Guests</label>
+                        <input type="number" id="guests" name="guests" min="1" max="6" value="1" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150">
+                    </div>
+                    <!-- Room Type -->
+                    <div class="col-span-2 sm:col-span-1">
+                        <label for="roomType" class="block text-sm font-medium text-gray-700 mb-1">Room Type</label>
+                        <select id="roomType" name="roomType" required
+                                class="w-full px-4 py-2 border border-gray-300 bg-white rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150 appearance-none">
+                            <option value="" disabled selected>Select a room</option>
+                            <option value="standard">Standard Double</option>
+                            <option value="suite">Executive Suite</option>
+                            <option value="deluxe">Deluxe King</option>
+                            <option value="family">Family Room</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Requests -->
+            <div>
+                <label for="requests" class="block text-sm font-medium text-gray-700 mb-1">Special Requests (Optional)</label>
+                <textarea id="requests" name="requests" rows="3" placeholder="e.g., Feather pillows, high-floor room, late check-in..."
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-accent-pink transition duration-150"></textarea>
+            </div>
+
+            <!-- Submit Button - Using a vibrant gradient and hover effect -->
+            <div>
+                <button type="submit"
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-lg text-lg font-bold text-white bg-gradient-to-r from-primary-purple to-accent-pink hover:from-accent-pink hover:to-primary-purple focus:outline-none focus:ring-6 focus:ring-primary-purple focus:ring-opacity-50 transition duration-300 ease-in-out transform hover:scale-[1.02]">
+                    Confirm Reservation
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('bookingForm');
+            const checkInDateInput = document.getElementById('checkInDate');
+            const checkOutDateInput = document.getElementById('checkOutDate');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Set today's date as the minimum check-in date
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const todayString = ${year}-${month}-${day};
+            checkInDateInput.min = todayString;
+            checkOutDateInput.min = todayString;
+
+            // Update check-out minimum date based on check-in date
+            checkInDateInput.addEventListener('change', () => {
+                // Check-out date must be at least one day after check-in
+                const checkInDate = new Date(checkInDateInput.value);
+                // Ensure checkInDate is valid before proceeding
+                if (!checkInDateInput.value) {
+                    checkOutDateInput.min = todayString;
+                    return;
+                }
+                checkInDate.setDate(checkInDate.getDate() + 1);
+
+                const minCheckoutYear = checkInDate.getFullYear();
+                const minCheckoutMonth = String(checkInDate.getMonth() + 1).padStart(2, '0');
+                const minCheckoutDay = String(checkInDate.getDate()).padStart(2, '0');
+                const minCheckoutDateString = ${minCheckoutYear}-${minCheckoutMonth}-${minCheckoutDay};
+
+                checkOutDateInput.min = minCheckoutDateString;
+
+                // Reset check-out date if it becomes invalid
+                if (checkOutDateInput.value && new Date(checkOutDateInput.value) < new Date(minCheckoutDateString)) {
+                    checkOutDateInput.value = '';
+                }
+            });
+
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                successMessage.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+
+                const checkInDate = new Date(checkInDateInput.value);
+                const checkOutDate = new Date(checkOutDateInput.value);
+
+                // Check for empty dates and invalid order
+                if (!checkInDateInput.value || !checkOutDateInput.value) {
+                    errorMessage.textContent = 'Booking Failed: Both check-in and check-out dates are required.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // Simple validation check: ensure check-out is strictly after check-in
+                if (checkOutDate <= checkInDate) {
+                    errorMessage.textContent = 'Booking Failed: The check-out date must be after the check-in date.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // Gather form data (for demonstration purposes)
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                console.log('--- Booking Data Submitted (Simulated) ---');
+                console.log(data);
+                console.log('-------------------------------------------');
+
+                // Simulate successful submission
+                successMessage.classList.remove('hidden');
+                form.reset(); // Clear the form
+                checkOutDateInput.min = todayString; // Reset min date for check-out
+            });
+        });
+    </script>
+</body>
+</html>
